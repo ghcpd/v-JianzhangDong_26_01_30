@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-01-30T05:31:48.951652Z",
+  "status": "PASS",
+  "error_count": 0,
+  "errors": [],
+  "ruff_check_output": [
+    {
+      "cell": null,
+      "code": "S311",
+      "end_location": {
+        "column": 47,
+        "row": 21
+      },
+      "filename": "D:\\projects\\v-JianzhangDong_26_01_30\\goldeneye-secondary\\v-JianzhangDong_26_01_30\\case_after\\src\\fake_useragent\\fake.py",
+      "fix": null,
+      "location": {
+        "column": 19,
+        "row": 21
+      },
+      "message": "Standard pseudo-random generators are not suitable for cryptographic purposes",
+      "noqa_row": 21,
+      "url": "https://docs.astral.sh/ruff/rules/suspicious-non-cryptographic-random-usage"
+    }
+  ]
+}
