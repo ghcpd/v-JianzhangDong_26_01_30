@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fake-useragent"
+version = "1.5.1"
+authors = [
+    { name = "Melroy van den Berg", email = "melroy@melroy.org" },
+]
+dependencies = []
+description = "Up-to-date simple useragent faker with real world database"
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[tool.ruff]
+line-length = 142
+lint.select = [
+    "B",
+    "C4",
+    "C9",
+    "E",
+    "F",
+    "I",
+    "PL",
+    "S",
+    "SIM",
+    "U",  # This is the problematic line - "U" rule doesn't exist in ruff
+    "W",
+    "YTT",
+]
+lint.ignore = ["B904", "C408", "PLW2901", "SIM105", "SIM108"]
+target-version = "py39"
+
+[tool.ruff.lint.isort]
+known-first-party = ["fake_useragent"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 13
+
+[tool.ruff.lint.per-file-ignores]
+"src/fake_useragent/__init__.py" = ["F401"]
+"tests/*" = ["S", "SIM"]
