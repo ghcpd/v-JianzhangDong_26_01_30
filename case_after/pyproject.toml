@@ -16,12 +16,23 @@ file = "README.md"
 content-type = "text/markdown"
 
 [tool.ruff]
-target-version = "py39"
 line-length = 142
+target-version = "py39"
 
 [tool.ruff.lint]
-select = ["B", "C4", "C9", "E", "F", "I", "PL", "S", "SIM", "W", "YTT"]  # "U" removed - fixed!
-
+select = [
+    "B",
+    "C4",
+    "C9",
+    "E",
+    "F",
+    "I",
+    "PL",
+    "S",
+    "SIM",
+    "W",
+    "YTT",
+]
 ignore = ["B904", "C408", "PLW2901", "SIM105", "SIM108"]
 
 [tool.ruff.lint.isort]
