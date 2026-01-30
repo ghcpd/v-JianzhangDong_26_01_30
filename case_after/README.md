@@ -1,32 +1,27 @@
-# Fake User Agent - Case After
+# Fake User Agent - Case Before
 
-This is the "after" case demonstrating the fix for the ruff configuration issue.
+This is the "before" case demonstrating the issue with ruff configuration.
 
-## Fix Applied
+## Issue
 
-The non-existent ruff rule `"U"` has been removed from the `lint.select` configuration in `pyproject.toml`.
+The `pyproject.toml` file contains a non-existent ruff rule `"U"` in the lint.select configuration (line 30).
 
-## Testing the Fix
+## Testing the Issue
 
-Run ruff to verify it works correctly:
+Run ruff to see the error:
 
 ```bash
 pip install ruff
 ruff check src/
 ```
 
-Ruff should now run without errors related to unknown rule prefixes.
-
-## Changes Made
-
-- **Before**: `lint.select` included `"U"` (non-existent rule)
-- **After**: `"U"` removed from `lint.select` list
+You should see an error about the unknown rule prefix "U".
 
 ## Project Structure
 
 ```
-case_after/
-├── pyproject.toml        # Fixed - "U" rule removed
+case_before/
+├── pyproject.toml        # Contains the problematic "U" rule
 ├── README.md
 ├── src/
 │   └── fake_useragent/
