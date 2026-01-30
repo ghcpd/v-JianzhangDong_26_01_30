@@ -1,0 +1,13 @@
+PASS
+[OK] [tool.ruff.lint] section present
+[OK] lint.select list present
+[OK] "U" not in lint.select
+[OK] lint.ignore present
+[OK] line-length remains 142
+[OK] target-version remains py39
+[OK] [tool.ruff.lint.isort] present
+[OK] [tool.ruff.lint.mccabe] present
+[OK] [tool.ruff.lint.per-file-ignores] present
+[OK] No legacy lint.select key present
+[OK] No legacy lint.ignore key present at [tool.ruff]
+[OK] [tool.ruff] section present
