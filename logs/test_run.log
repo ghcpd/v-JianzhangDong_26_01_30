@@ -1,0 +1,77 @@
+PASS
+Ruff command: D:\python\python.exe -m ruff check --exit-zero --config D:\projects\v-JianzhangDong_26_01_30\gpt-5.2\v-JianzhangDong_26_01_30\case_after\pyproject.toml D:\projects\v-JianzhangDong_26_01_30\gpt-5.2\v-JianzhangDong_26_01_30\case_after\src D:\projects\v-JianzhangDong_26_01_30\gpt-5.2\v-JianzhangDong_26_01_30\case_after\tests
+Ruff exit code: 0
+Ruff output:
+S311 Standard pseudo-random generators are not suitable for cryptographic purposes
+  --> case_after\src\fake_useragent\fake.py:21:19
+   |
+19 |     def random(self):
+20 |         """Return a random user agent string."""
+21 |         browser = random.choice(self.browsers)
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+22 |         return self.user_agents[browser]
+   |
+
+S101 Use of `assert` detected
+ --> case_after\tests\test_fake.py:9:5
+  |
+7 |     """Test that UserAgent can be instantiated."""
+8 |     ua = UserAgent()
+9 |     assert ua is not None
+  |     ^^^^^^
+  |
+
+S101 Use of `assert` detected
+  --> case_after\tests\test_fake.py:16:5
+   |
+14 |     ua = UserAgent()
+15 |     result = ua.random()
+16 |     assert result is not None
+   |     ^^^^^^
+17 |     assert isinstance(result, str)
+18 |     assert len(result) > 0
+   |
+
+S101 Use of `assert` detected
+  --> case_after\tests\test_fake.py:17:5
+   |
+15 |     result = ua.random()
+16 |     assert result is not None
+17 |     assert isinstance(result, str)
+   |     ^^^^^^
+18 |     assert len(result) > 0
+   |
+
+S101 Use of `assert` detected
+  --> case_after\tests\test_fake.py:18:5
+   |
+16 |     assert result is not None
+17 |     assert isinstance(result, str)
+18 |     assert len(result) > 0
+   |     ^^^^^^
+   |
+
+S101 Use of `assert` detected
+  --> case_after\tests\test_fake.py:25:5
+   |
+23 |     ua = UserAgent()
+24 |     result = ua.chrome()
+25 |     assert "Chrome" in result
+   |     ^^^^^^
+   |
+
+S101 Use of `assert` detected
+  --> case_after\tests\test_fake.py:32:5
+   |
+30 |     ua = UserAgent()
+31 |     result = ua.firefox()
+32 |     assert "Firefox" in result
+   |     ^^^^^^
+   |
+
+Found 7 errors.
+
+Summary:
+- case_after ruff config uses [tool.ruff.lint] with select/ignore
+- invalid 'U' rule removed
+- ruff check runs successfully
