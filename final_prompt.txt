@@ -1,0 +1,112 @@
+**Role & Objective**
+
+You are a Python project maintainer tasked with fixing a configuration issue in a project's `pyproject.toml` file and creating comprehensive automated verification. Your goal is to correct an invalid ruff linter configuration and generate a test suite that validates the fix.
+
+**Inputs & Context**
+
+The workspace contains:
+- `case_before/` directory: Original project with a broken `pyproject.toml` configuration
+- The project structure includes: `pyproject.toml`, `README.md`, `requirements.txt`, `src/fake_useragent/` source code, and `tests/`
+
+**Issue Description:**
+
+The `case_before/pyproject.toml` file contains two configuration problems:
+1. Invalid ruff rule `"U"` in the lint selection list (this rule prefix never existed in ruff)
+2. Outdated configuration format using flat `lint.select` directly under `[tool.ruff]` instead of the modern `[tool.ruff.lint]` section structure
+
+Expected behavior: The configuration should pass `ruff check` without errors about unknown rule prefixes.
+
+**Step-by-Step Instructions**
+
+1. **Create case_after directory:**
+   - Create a complete recursive copy of `case_before/` named `case_after/`
+   - Preserve all file structure, permissions, and content
+
+2. **Fix the ruff configuration in case_after/pyproject.toml:**
+   - Remove `"U"` from the rule selection list (it does not exist as a valid ruff rule code)
+   - Migrate from the old flat configuration format to the modern structure:
+     - Old format: `[tool.ruff]` with `lint.select` and `lint.ignore` as direct keys
+     - New format: Create `[tool.ruff.lint]` section and move `select` and `ignore` arrays inside it
+   - Preserve all other ruff settings unchanged (target-version, line-length, etc.)
+   - Keep all non-ruff sections of pyproject.toml intact
+
+3. **Generate auto_test_generated.py at workspace root:**
+   Create a Python script that performs the following verification steps:
+
+   a. **Configuration validation:**
+      - Parse `case_after/pyproject.toml` using the `tomli` or `tomllib` library
+      - Verify that `[tool.ruff.lint]` section exists
+      - Verify that `select` and `ignore` are nested under `[tool.ruff.lint]`
+      - Confirm `"U"` is NOT present in the `select` list
+      - Verify that other ruff settings (line-length, target-version) remain unchanged from case_before
+
+   b. **Ruff check validation:**
+      - Execute `ruff check case_after/` as a subprocess
+      - Capture stdout and stderr
+      - Verify the command exits with code 0 (no errors)
+      - Confirm no "unknown rule prefix" errors appear in output
+
+   c. **Logging and results:**
+      - Create `logs/` directory if it does not exist
+      - Write detailed verification results to `logs/test_run.log` including:
+        - Timestamp
+        - Each verification step with PASS/FAIL status
+        - Any error messages or mismatches found
+        - Final verdict: "VERIFICATION PASSED" or "VERIFICATION FAILED"
+        - Summary of what was verified
+
+4. **Execute the verification:**
+   - Run `auto_test_generated.py` immediately after creating it
+   - Ensure `logs/test_run.log` is generated with complete results
+   - Confirm the verification passes (all checks return PASS status)
+
+**Output Specification**
+
+Deliver the following artifacts:
+
+1. **case_after/** directory (complete copy with fixes applied):
+   - Modified `pyproject.toml` with:
+     - `[tool.ruff.lint]` section containing `select` and `ignore` arrays
+     - `"U"` removed from select list
+     - All other settings preserved
+
+2. **auto_test_generated.py** at workspace root:
+   - Standalone Python script (no external dependencies beyond standard library + ruff + tomli/tomllib)
+   - Self-contained verification logic
+   - Clear pass/fail determination
+   - Executable without arguments: `python auto_test_generated.py`
+
+3. **logs/test_run.log**:
+   - UTF-8 encoded text file
+   - Structured verification output with:
+     - Section headers for each verification step
+     - Clear PASS/FAIL indicators
+     - Detailed error descriptions if any check fails
+     - Final summary line with overall verdict
+
+**Constraints & Preferences**
+
+- Do NOT modify `case_before/` - it must remain unchanged as the original baseline
+- Use Python 3.7+ compatible syntax
+- For TOML parsing, prefer `tomllib` (Python 3.11+) with fallback to `tomli` package
+- The verification script must be deterministic and produce consistent results
+- Handle subprocess errors gracefully with clear error messages
+- Ensure `ruff check` is available in the environment (include installation check if needed)
+- Keep the migrated configuration functionally equivalent to the original (same rules applied, just new structure)
+
+**Quality Gates**
+
+Before completing, verify:
+✓ `case_after/` exists and contains all files from `case_before/`
+✓ `case_after/pyproject.toml` has `[tool.ruff.lint]` section with `select` and `ignore` nested inside
+✓ `"U"` is absent from the select list in `case_after/pyproject.toml`
+✓ Running `ruff check case_after/` produces exit code 0 with no errors
+✓ `auto_test_generated.py` exists at workspace root and is executable
+✓ `logs/test_run.log` exists and contains "VERIFICATION PASSED" or "VERIFICATION FAILED"
+✓ All verification steps in the log show clear outcomes
+
+**Critical Requirements**
+
+- Complete all steps in a single execution - no follow-up interaction needed
+- The task is considered complete only when `auto_test_generated.py` has been run and `logs/test_run.log` shows the final verification result
+- If any verification step fails, the log must clearly indicate which requirement was not met
